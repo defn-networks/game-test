@@ -268,9 +268,12 @@ function drawHunter(g){
 
   // head
   g.fillStyle = skin; E(g,150,140,30,31);
-  g.fillStyle = dark;
-  g.beginPath(); g.arc(146,134,30,Math.PI*0.95,Math.PI*2.05); g.fill();
-  g.beginPath(); g.arc(166,139,3.6,0,TAU); g.fill();
+ g.fillStyle = dark;
+[[104,158],[150,166],[186,160],[64,158]].forEach(([x, y]) => {
+  g.beginPath();
+  g.roundRect(x - 13, y - 8, 26, 28, 10);
+  g.fill();
+});
   g.strokeStyle = '#8a5a3a'; g.lineWidth = 3;
   g.beginPath(); g.moveTo(160,152); g.lineTo(170,152); g.stroke();
 
