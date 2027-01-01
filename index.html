@@ -309,10 +309,11 @@ function drawKomodo(g){
   g.lineWidth = 12;
   g.beginPath(); g.moveTo(52,160); g.quadraticCurveTo(36,170,20,182); g.stroke();
 
-  g.fillStyle = dark;
-  [[104,158],[150,166],[186,160],[64,158]].forEach(([x,y]) =>
-    g.beginPath() || g.roundRect(x-13,y-8,26,28,10), g.roundRect(x-13,y-8,26,28,10), g.fill());
-
+    g.fillStyle = dark;
+  [[104,158],[150,166],[186,160],[64,158]].forEach(([x, y]) => {
+    g.beginPath(); g.roundRect(x - 13, y - 8, 26, 28, 10); g.fill();
+  });
+ 
   g.fillStyle = body; E(g,150,126,84,40,-0.05);
   g.fillStyle = body2; E(g,158,106,72,22,-0.05);
   g.fillStyle = hi;    E(g,150,104,44,12,-0.06);
