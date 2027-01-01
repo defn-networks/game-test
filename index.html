@@ -780,7 +780,7 @@ function makeSprite(artData, tint){
   m.scale.set(artData.w, artData.h, 1);
   m.userData.w = artData.w;
   m.userData.h = artData.h;
-  m.userData.flip = false;
+  m.userData.static = false;
   return m;
 }
 
@@ -818,6 +818,7 @@ function scatterProps(){
     m.userData.w = ARTS.tree.w*s;
     m.userData.h = ARTS.tree.h*s;
     scene.add(registerSprite(m));
+   m.userData.static = true;
 
     const sh = makeShadow(ARTS.tree.w*s*0.7);
     sh.position.set(x, 0.015, z);
@@ -837,6 +838,7 @@ function scatterProps(){
     m.scale.set(ARTS.rock.w*s, ARTS.rock.h*s, 1);
     m.userData.w = ARTS.rock.w*s; m.userData.h = ARTS.rock.h*s;
     scene.add(registerSprite(m));
+   m.userData.static = true;
 
     const sh = makeShadow(ARTS.rock.w*s*0.75);
     sh.position.set(x, 0.014, z);
@@ -854,6 +856,7 @@ function scatterProps(){
     m.scale.set(ARTS.grass.w*s, ARTS.grass.h*s, 1);
     m.userData.w = ARTS.grass.w*s; m.userData.h = ARTS.grass.h*s;
     scene.add(registerSprite(m));
+   m.userData.static = true;
   }
   // herbs (gatherable)
   for (let i=0;i<14;i++){
@@ -1014,7 +1017,7 @@ function makeMonster(kind, x, z){
 // --- spawn the roster ---
 // 2 small aggressive
 makeMonster('komodo', -14, -8);
-makeMonster('babí'.replace('í','i') === 'babi' ? 'babi' : 'babi', 18, -14);
+makeMonster('babi', 18, -14);
 // 3 unaggressive
 makeMonster('kancil',  10,  14);
 makeMonster('tarsius', -22, 12);
@@ -1256,6 +1259,8 @@ function killMonster(m){
   m.dead = true;
   m.deadT = 0;
   m.state = 'dead';
+  m.mesh.material.transparent = true;
+  m.mesh.material.needsUpdate = true;
   SFX.die();
   spawnDmgText(m.x, m.def.hitY + 0.6, m.z, 'SLAIN', 'info');
 
@@ -1387,7 +1392,7 @@ function updatePassive(m, dt){
   if (spooked && m.def.flee){
     m.state = 'flee';
     m.facing = Math.atan2(-dz, -dx);
-    m.vx = -dz === 0 ? 0 : 0; // placeholder
+    
     const nx = -dx / (d || 1), nz = -dz / (d || 1);
     m.vx = nx * m.def.speed;
     m.vz = nz * m.def.speed;
@@ -1843,11 +1848,9 @@ function syncVisuals(dt){
     billboard(h.mesh, 0, false);
   }
 
-  // ---- all static billboards ----
+   // ---- static props face the camera (camera orientation is constant) ----
   for (const sp of allSprites){
-    if (sp === player.mesh) continue;
-    if (sp.userData.flip === undefined) continue;
-    sp.quaternion.copy(camera.quaternion);
+    if (sp.userData.static) sp.quaternion.copy(camera.quaternion);
   }
 }
 
